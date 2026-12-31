@@ -516,7 +516,7 @@ box(-4.8,.75,60.82,.52,.025,.02,'amber');
 interact('c6TrailMap','doc',-4.8,1.3,60.7,k('c6MapTitle'),1,{title:k('c6MapTitle'),body:k('c6MapBody')});
 
 /* WEST: a full-size abandoned skatepark with a repair shed, ledges and rails. */
-floor(-35,110,23,23,'grass');floor(-35,110,18,17,'asphalt');floor(-35,110,7,14,'asphalt');
+floor(-35,110,23,23,'grass');box(-35,.025,110,18,.025,17,'asphalt');box(-35,.055,110,7,.025,14,'asphalt');
 for(const x of [-55,-15]){box(x,1.05,110,.12,1.05,20,'wood2');for(let z=92;z<130;z+=3)box(x,1.25,z,.16,.22,.16,'metal');}
 for(const z of [91,129])box(-35,1.05,z,20,.12,.12,'wood2');
 box(-35,.16,110,17,.08,17,'metal');
@@ -529,6 +529,7 @@ floor(-48,118,4.5,3.4,'floor');
 wall(-52.5,1.6,118,.12,1.6,3.4,'wall2');wall(-43.5,1.6,118,.12,1.6,3.4,'wall2');wall(-48,1.6,121.4,4.5,1.6,.12,'wall2');box(-48,3.3,118,4.5,.12,3.4,'rust');
 box(-48,.55,117,1.2,.55,.8,'wood2',0,true);box(-48,1.15,117,1.25,.06,.84,'wood');
 interact('c6ParkNote','doc',-35,1.6,125.72,k('c6ParkNote'),1,{title:k('c6ParkNoteTitle'),body:k('c6ParkNoteBody')});
+box(-36.8,1.25,116,.08,1.25,.08,'wood2');box(-33.2,1.25,116,.08,1.25,.08,'wood2');box(-35,2.5,116,1.9,.09,.09,'amber');box(-35,.025,116,2.6,.025,.12,'yellow');
 interact('c6ParkEnd','ending',-35,1.2,116,k('c6ParkEnd'),1,{ending:'park'});
 interact('c6ParkReturn','teleport',-54,1,100,k('c6Return'),1,{to:{x:-8,z:58.5,yaw:0,checkpoint:'forest'}});
 interact('c6ParkOperator','toast',-48,1.2,115.5,'Speak to the park caretaker',1,{body:'The caretaker points to the fresh wheel marks. “Someone came through here tonight. They were not running away. They were looking for a way out.”'});
@@ -536,16 +537,17 @@ interact('c6ParkOperator','toast',-48,1.2,115.5,'Speak to the park caretaker',1,
 /* Invisible collision limits behind the visible skatepark fence. */
 solids.push({minX:-55.4,maxX:-55.0,minY:0,maxY:3,minZ:90,maxZ:130},{minX:-15.0,maxX:-14.6,minY:0,maxY:3,minZ:90,maxZ:130},{minX:-55,maxX:-15,minY:0,maxY:3,minZ:90.0,maxZ:90.4},{minX:-55,maxX:-15,minY:0,maxY:3,minZ:129.6,maxZ:130});
 /* EAST: a broad relay ridge with a maintenance cabin and signal tower. */
-floor(35,110,23,23,'grass');floor(35,110,18,17,'stone');floor(35,101,4,11,'asphalt');
+floor(35,110,23,23,'grass');box(35,.025,110,18,.025,17,'stone');box(35,.055,101,4,.025,11,'asphalt');
 for(const x of [12,58])wall(x,1.8,110,.18,1.8,23,'wall2');
 for(const z of [87,133])wall(35,1.8,z,23,1.8,.18,'wall2');
-floor(22,112,5.2,4.8,'floor');
+box(22,.10,112,5.2,.025,4.8,'floor');
 wall(16.8,1.55,112,.14,1.55,4.8,'wall2');wall(27.2,1.55,112,.14,1.55,4.8,'wall2');wall(22,1.55,116.8,5.2,1.55,.14,'wall2');wall(18.5,1.55,107.2,1.7,1.55,.14,'wall2');wall(25.5,1.55,107.2,1.7,1.55,.14,'wall2');
 box(22,3.25,112,5.4,.15,5,'rust');
 box(20.3,.55,110.5,1.3,.55,.55,'wood2',0,true);box(20.3,1.12,110.5,1.35,.06,.6,'wood');box(20.3,1.25,110.25,.55,.16,.03,'paper');
 interact('radioCell','pickup',20.3,1.3,110.25,k('c6RadioCell'),1,{item:'radio_cell'});
 interact('radioLog','doc',23.8,1.15,113,k('c6RadioLog'),1,{title:k('c6RadioLogTitle'),body:k('c6RadioLogBody')});
-interact('radioOperator','toast',24.8,1.2,111.4,k('c6RadioTalk'),1,{body:'The operator says, “The ridge can reach the valley. It only needs power and something worth transmitting.”'});
+box(23.8,.55,113,1,.55,.55,'wood2',0,true);box(23.8,1.12,113,1.05,.06,.58,'wood');box(23.8,1.22,113,.42,.02,.28,'paper');
+interact('radioOperator','toast',28,1.35,111.5,k('c6RadioTalk'),1,{body:'The operator says, “The ridge can reach the valley. It only needs power and something worth transmitting.”'});
 floor(43,114,4.5,4.5,'metal');
 for(const dx of [-2,2])for(const dz of [-2,2])wall(43+dx,2.1,114+dz,.11,2.1,.11,'rust');
 for(const y of [1.1,2.25,3.35])for(const dx of [-2,2])box(43+dx,y,114,.09,.07,2.1,'metal');
@@ -559,10 +561,10 @@ for(let z=94;z<130;z+=6){lightPole(14,z,3.2);lightPole(56,z+2,3.2);}
 box(34,1.3,91,2.1,1.3,.12,'wood2',0,true);box(34,1.35,90.85,1.8,.9,.025,'paper');box(34,1.35,90.82,1.25,.08,.015,'amber');
 
 /* SOUTH-WEST: a larger safehouse yard reachable after the children are rescued. */
-floor(-38,32,20,16,'grass');floor(-38,32,13,10,'floor');
+floor(-38,32,20,16,'grass');box(-38,.025,32,13,.025,10,'floor');
 for(const x of [-58,-18])wall(x,1.65,32,.16,1.65,16,'wall2');
 for(const z of [16,48])wall(-38,1.65,z,20,1.65,.16,'wall2');
-floor(-44,36,5,4,'wood2');
+box(-44,.10,36,5,.05,4,'wood2');
 wall(-49,1.55,36,.12,1.55,4,'wall2');wall(-39,1.55,36,.12,1.55,4,'wall2');wall(-44,1.55,40,5,1.55,.12,'wall2');wall(-47.5,1.55,32,1.5,1.55,.12,'wall2');wall(-40.5,1.55,32,1.5,1.55,.12,'wall2');
 box(-44,3.2,36,5.2,.15,4.2,'rust');
 for(const x of [-47,-44,-41]){box(x,1.85,31.85,.72,.72,.05,'glass',0,.4);box(x,1.85,31.8,.08,.82,.06,'amber',0,.5);}
@@ -570,7 +572,7 @@ box(-44,.55,35.8,1.3,.55,.7,'wood2',0,true);box(-44,1.15,35.8,1.35,.06,.74,'wood
 box(-27,.65,27,2.2,.65,1.2,'blue',0,true);box(-27,1.45,26.8,1.1,.45,1.05,'glass',0,.06);box(-27,.95,25.85,1.8,.16,.12,'metal');
 for(const x of [-28.3,-25.7])for(const z of [26,28])cyl(x,.32,z,.32,.32,.14,'black',Math.PI/2);
 box(-30,.45,31,.65,.45,.55,'wood2',0,true);lightPole(-34,27,3.2);
-interact('safehouseTalk','toast',-44,1.4,34,k('c6SafeTalk'),1,{body:'The coordinator says, “They can rest here. You did the important part by getting them somewhere safe and making sure someone listened.”'});
+interact('safehouseTalk','toast',-43,1.35,29.3,k('c6SafeTalk'),1,{body:'The coordinator says, “They can rest here. You did the important part by getting them somewhere safe and making sure someone listened.”'});
 interact('safehouseEnding','ending',-23.5,1.2,27,k('c6SafeEnd'),1,{ending:'safe'});
 // The return route is provided by c6SafeGateBack below, avoiding overlapping interaction targets.
 
