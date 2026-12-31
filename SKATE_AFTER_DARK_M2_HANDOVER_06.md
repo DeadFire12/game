@@ -20,7 +20,7 @@ Base: Checkpoint 05 from `files (2).zip`. Checkpoints 04 and 05 were not edited.
 - Left marked arch at the forest fork: Old Skatepark.
 - Right marked arch: Relay Ridge.
 - Arch beside Mara's shelter: Rescue Safehouse, available after the children are safe.
-- Each new region has a marked route back to the forest.
+- Each new region has a marked route back to the forest. The safehouse return arch is visibly marked and returns to the forest entrance beside Mara's shelter.
 
 ## Test status
 This build has been source-patched and checked for expected functions and patch anchors. It has **not** been run in a real browser or on a phone after these changes. Treat it as a new playtest build, not a finished release.
