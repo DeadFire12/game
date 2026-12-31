@@ -871,6 +871,18 @@ function cp7Set(key,v=true){
   const [talkId,freeId]=unlocks[key],talk=cp7Find(talkId),free=cp7Find(freeId);
   if(talk)talk.consumed=true;if(free)free.consumed=false;
  }
+ const completion={
+  message:['phone'],cooked:['cook'],drink:['drink'],keys:['keys'],board:['board'],
+  gf_arrived:['doorbell'],at_park:['carHome'],skate1:['skate1'],skate2:['skate2'],skate3:['skate3'],
+  park_talked:['parkTalk'],at_store:['goStore'],snacks:['buySnacks'],gf_taken:['storeExit'],
+  called_michael:['callMichael'],michael_arrived:['callMichael'],clerk_talked:['clerk'],cctv:['cctv'],
+  at_yard:['driveWarehouse'],shed_searched:['shed'],crowbar:['crowbar'],car_found:['car'],
+  car_open:['pryCar','carKey'],car_key:['carKey'],shop_entered:['shopDoor'],receipt:['receipt'],
+  fuse_a:['fuseA'],fuse_b:['fuseB'],fuse_c:['fuseC'],power:['power'],pattern_solved:['blue','red','gold'],
+  lift_open:['lift'],gf_free:['freeGF'],captive_free:['freeCaptive'],companions_safe:['sendOut'],
+  deeper:['goDeeper'],children_found:['children'],children_safe:['rescueChildren'],evidence:['evidence'],police:['callPolice']
+ };
+ for(const id of completion[key]||[]){const it=cp7Find(id);if(it)it.consumed=!!v;}
  save();updateHud();
 }
 function cp7SetPlayer(where){const p=CP[where];if(!p)return;Object.assign(player,{x:p.x,y:0,z:p.z,yaw:p.yaw,pitch:0,vy:0,crouch:false});checkpoint=where;setCheckpoint(where);cameraUpdate(0);updateHud();}
@@ -1026,13 +1038,13 @@ for(const x of [-25,-18,18,25])for(const z of [373,397])box(x,.8,z,.8,.8,.8,'met
 box(0,1.25,405,3,.08,.08,'green',0,.55);
 /* New story interactions. */
 cp7Add('phone',-4.4,1.2,-5.7,'phone');
-cp7Add('cook',5.1,1.5,-17.3,'cook');cp7Add('drink',9.7,1.5,-17.1,'drink');
-cp7Add('keys',17,1.4,-16,'keys');cp7Add('board',17,1.2,-21,'board');
+cp7Add('cook',2.0,1.5,-17.3,'cook');cp7Add('drink',8.0,1.5,-17.1,'drink');
+cp7Add('keys',15.3,1.4,-16,'keys');cp7Add('board',17,1.2,-21,'board');
 cp7Add('doorbell',0,1.2,8.9,'doorbell',1.25);cp7Add('girlfriend',1,1.25,8.4,'girlfriend',1.25);
 cp7Add('carHome',4.2,1,15,'carHome',1.8);
 cp7Add('skate1',-11,1,154.5,'skate1');cp7Add('skate2',11,1,154.5,'skate2');cp7Add('skate3',0,1,140,'skate3');cp7Add('parkTalk',3.3,1.2,142,'parkTalk',1.5);
 cp7Add('goStore',20,1,164,'goStore',1.5);cp7Add('buySnacks',23.5,1.25,153,'buySnacks');cp7Add('storeExit',20,1,174,'storeExit',1.5);
-cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',39,1.2,169,'michael',1.5);
+cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',42,1.2,173,'michael',1.5);
 cp7Add('returnStore',20,1.2,166,'returnStore',1.5);cp7Add('clerk',26.4,1.2,153,'clerk',1.5);cp7Add('cctv',36,1.45,156,'cctv',1.5);
 cp7Add('driveWarehouse',44,1.1,174,'driveWarehouse',1.8);
 cp7Add('shed',-38,1.1,240,'shed');cp7Add('crowbar',-40,1.0,245,'crowbar');
@@ -1366,6 +1378,25 @@ function cp7TalkMichael(done){
   ['michael','Save the thanks. Get in. We are going back to that shop.','تشکر را بگذار برای بعد. سوار شو. به همان فروشگاه برمی‌گردیم.']
  ],done);
 }
+function cp7SyncInteractions(){
+ const completion={
+  phone:'message',cook:'cooked',drink:'drink',keys:'keys',board:'board',doorbell:'gf_arrived',
+  carHome:'at_park',skate1:'skate1',skate2:'skate2',skate3:'skate3',parkTalk:'park_talked',
+  goStore:'at_store',buySnacks:'snacks',storeExit:'gf_taken',callMichael:'called_michael',
+  clerk:'clerk_talked',cctv:'cctv',driveWarehouse:'at_yard',shed:'shed_searched',
+  crowbar:'crowbar',car:'car_found',pryCar:'car_open',carKey:'car_key',shopDoor:'shop_entered',
+  receipt:'receipt',fuseA:'fuse_a',fuseB:'fuse_b',fuseC:'fuse_c',power:'power',
+  lift:'lift_open',gfCell:'gf_found',freeGF:'gf_free',captiveCell:'captive_found',
+  freeCaptive:'captive_free',sendOut:'companions_safe',goDeeper:'deeper',
+  children:'children_found',rescueChildren:'children_safe',evidence:'evidence',callPolice:'police'
+ };
+ for(const [id,flag] of Object.entries(completion)){const it=cp7Find(id);if(it)it.consumed=!!flags['c7_'+flag];}
+ for(const [id,flag] of [['blue','pattern_solved'],['red','pattern_solved'],['gold','pattern_solved']]){const it=cp7Find(id);if(it)it.consumed=!!flags['c7_'+flag];}
+ const freeGF=cp7Find('freeGF'),freeCaptive=cp7Find('freeCaptive'),rescue=cp7Find('rescueChildren');
+ if(freeGF)freeGF.consumed=!flags.c7_gf_found||!!flags.c7_gf_free;
+ if(freeCaptive)freeCaptive.consumed=!flags.c7_captive_found||!!flags.c7_captive_free;
+ if(rescue)rescue.consumed=!flags.c7_children_found||!!flags.c7_children_safe;
+}
 function cp7SnackTalk(done){
  cp7Lines([
   ['clerk','Late skate? You two look like you have already been racing.','اسکیت شبانه؟ به نظر می‌رسد از همین حالا مسابقه داده‌اید.'],
@@ -1595,7 +1626,7 @@ start=function(newGame){
  cp7Active=true;
  CP7BaseStart(newGame);
  if(!newGame)for(const it of interactions)if(!it.id.startsWith('c7_'))it.consumed=true;
-for(const [id,flag] of [['freeGF','gf_free'],['freeCaptive','captive_free'],['rescueChildren','children_safe']]){const it=cp7Find(id);if(it)it.consumed=!!flags['c7_'+flag];}
+ cp7SyncInteractions();
  cp7Music.start();cp7Music.set(cp7TrackZone());cp7Refresh();if(flags.sideEnding)showSideEnding(flags.sideEnding);updateHud();
 };
 /* Ensure the new story is active before the first rendered frame. */
