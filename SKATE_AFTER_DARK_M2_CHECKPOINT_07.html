@@ -909,7 +909,7 @@ document.body.insertAdjacentHTML('beforeend',"<style id='cp7Styles'>#cp7Dialogue
 /* Expanded home: rooms are separated by solid walls and furnished. */
 floor(0,-18,14,9);floor(0,-30,14,5);floor(17,-19,6,9);floor(-8,-20,6,7);
 wall(-14,1.55,-19,.16,1.55,9);wall(14,1.55,-19,.16,1.55,9);wall(0,1.55,-28,14,1.55,.16);
-wall(-7,1.5,-18,.12,1.5,7);wall(-1,1.5,-18,.12,1.5,7);
+wall(-7,1.5,-22.3,.12,1.5,2.7);wall(-7,1.5,-13.3,.12,1.5,1.7);wall(-1,1.5,-22.3,.12,1.5,2.7);wall(-1,1.5,-13.3,.12,1.5,1.7);
 wall(7.5,1.5,-29,.12,1.5,4.7);wall(12.5,1.5,-29,.12,1.5,4.7);wall(10,1.5,-34,2.5,1.5,.12);
 wall(14.5,1.5,-25,.12,1.5,3);wall(14.5,1.5,-13,.12,1.5,3);wall(20,1.5,-19,.12,1.5,8);wall(17.25,1.5,-27,2.75,1.5,.12);wall(17.25,1.5,-11,2.75,1.5,.12);
 box(5.1,.65,-17.2,2.7,.65,.55,'wood',0,true);box(5.1,1.32,-17.2,2.8,.07,.6,'cream');
@@ -1023,8 +1023,8 @@ cp7Add('doorbell',-3,1.2,8.8,'doorbell',1.25);cp7Add('girlfriend',1,1.25,8.4,'gi
 cp7Add('carHome',4.2,1,15,'carHome',1.8);
 cp7Add('skate1',-11,1,151,'skate1');cp7Add('skate2',11,1,151,'skate2');cp7Add('skate3',0,1,145,'skate3');cp7Add('parkTalk',3.3,1.2,142,'parkTalk',1.5);
 cp7Add('goStore',20,1,164,'goStore',1.5);cp7Add('buySnacks',23.5,1.25,153,'buySnacks');cp7Add('storeExit',20,1,174,'storeExit',1.5);
-cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',42,1.2,171,'michael',1.5);
-cp7Add('returnStore',30,1.2,169,'returnStore',1.5);cp7Add('clerk',23.5,1.2,155,'clerk',1.5);cp7Add('cctv',36,1.45,156,'cctv',1.5);
+cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',39,1.2,169,'michael',1.5);
+cp7Add('returnStore',20,1.2,166,'returnStore',1.5);cp7Add('clerk',26.4,1.2,153,'clerk',1.5);cp7Add('cctv',36,1.45,156,'cctv',1.5);
 cp7Add('driveWarehouse',44,1.1,174,'driveWarehouse',1.8);
 cp7Add('shed',-38,1.1,240,'shed');cp7Add('crowbar',-40,1.0,245,'crowbar');
 cp7Add('car',17.5,1.1,244.5,'car',1.5);cp7Add('pryCar',20.5,1.1,247,'pryCar',1.5);cp7Add('carKey',22,1.0,245.5,'carKey');
@@ -1587,7 +1587,6 @@ const CP7BaseStart=start;
 start=function(newGame){
  cp7Active=true;
  CP7BaseStart(newGame);
- for(const it of interactions)if(it.id.startsWith('c7_'))it.consumed=false;
  if(!newGame)for(const it of interactions)if(!it.id.startsWith('c7_'))it.consumed=true;
  cp7Music.start();cp7Music.set(cp7TrackZone());cp7Refresh();updateHud();
 };
