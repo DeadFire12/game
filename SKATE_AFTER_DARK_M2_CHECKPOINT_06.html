@@ -537,7 +537,7 @@ interact('c6ParkOperator','toast',-48,1.2,115.5,'Speak to the park caretaker',1,
 /* Invisible collision limits behind the visible skatepark fence. */
 solids.push({minX:-55.4,maxX:-55.0,minY:0,maxY:3,minZ:90,maxZ:130},{minX:-15.0,maxX:-14.6,minY:0,maxY:3,minZ:90,maxZ:130},{minX:-55,maxX:-15,minY:0,maxY:3,minZ:90.0,maxZ:90.4},{minX:-55,maxX:-15,minY:0,maxY:3,minZ:129.6,maxZ:130});
 /* EAST: a broad relay ridge with a maintenance cabin and signal tower. */
-floor(35,110,23,23,'grass');box(35,.025,110,18,.025,17,'stone');box(35,.055,101,4,.025,11,'asphalt');
+floor(35,110,23,23,'grass');box(35,.025,110,18,.025,17,'wall2');box(35,.055,101,4,.025,11,'asphalt');
 for(const x of [12,58])wall(x,1.8,110,.18,1.8,23,'wall2');
 for(const z of [87,133])wall(35,1.8,z,23,1.8,.18,'wall2');
 box(22,.10,112,5.2,.025,4.8,'floor');
@@ -584,7 +584,7 @@ box(-8,2.1,58.5,1.3,.42,.06,'wood2');box(8,2.1,58.5,1.3,.42,.06,'wood2');box(-13
 interact('c6ParkGate','teleport',-8,1.1,58.5,k('c6ParkGate'),1,{to:{x:-34,z:98,yaw:Math.PI,checkpoint:'skatepark'}});
 interact('c6BeaconGate','teleport',8,1.1,58.5,k('c6BeaconGate'),1,{to:{x:34,z:98,yaw:Math.PI,checkpoint:'beacon'}});
 interact('c6SafeGate','teleport',-13.5,1.1,30.5,k('c6SafeGate'),1,{to:{x:-38,z:29,yaw:0,checkpoint:'safehouse'}});
-interact('c6SafeGateBack','teleport',-54.5,1,32,k('c6Return'),1,{to:{x:-8,z:30.6,yaw:Math.PI,checkpoint:'forest'}});
+interact('c6SafeGateBack','teleport',-55,1,29.7,k('c6Return'),1,{to:{x:-55,z:32,yaw:0,checkpoint:'safehouse'}});
 
 /* Real pickup meshes replace the generic floating cubes. */
 function drawCP6Items(){
