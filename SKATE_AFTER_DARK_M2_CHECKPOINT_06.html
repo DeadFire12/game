@@ -584,7 +584,8 @@ box(-8,2.1,58.5,1.3,.42,.06,'wood2');box(8,2.1,58.5,1.3,.42,.06,'wood2');box(-13
 interact('c6ParkGate','teleport',-8,1.1,58.5,k('c6ParkGate'),1,{to:{x:-34,z:98,yaw:Math.PI,checkpoint:'skatepark'}});
 interact('c6BeaconGate','teleport',8,1.1,58.5,k('c6BeaconGate'),1,{to:{x:34,z:98,yaw:Math.PI,checkpoint:'beacon'}});
 interact('c6SafeGate','teleport',-13.5,1.1,30.5,k('c6SafeGate'),1,{to:{x:-38,z:29,yaw:0,checkpoint:'safehouse'}});
-interact('c6SafeGateBack','teleport',-55,1,29.7,k('c6Return'),1,{to:{x:-55,z:32,yaw:0,checkpoint:'safehouse'}});
+box(-55.3,1.35,32,.08,1.35,.08,'wood2',0,true);box(-53.7,1.35,32,.08,1.35,.08,'wood2',0,true);box(-54.5,2.72,32,.9,.09,.09,'green');box(-54.5,2.15,31.9,.7,.42,.04,'paper');
+interact('c6SafeGateBack','teleport',-54.5,1.1,32,k('c6Return'),1,{to:{x:-8,z:30.6,yaw:Math.PI/2,checkpoint:'forest'}});
 
 /* Real pickup meshes replace the generic floating cubes. */
 function drawCP6Items(){
