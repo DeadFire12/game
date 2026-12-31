@@ -778,14 +778,14 @@ Object.assign(ITEM_INFO,{
 });
 Object.assign(CP,{
  homehall:{x:-2.2,z:-12.5,yaw:0},
- skatepark:{x:0,z:132,yaw:0},
+ skatepark:{x:-5,z:132,yaw:Math.PI},
  store:{x:31,z:157,yaw:0},
- wake:{x:40,z:172,yaw:Math.PI},
+ wake:{x:40,z:172,yaw:Math.PI/2},
  storeinside:{x:31,z:157,yaw:0},
  yard:{x:0,z:231,yaw:0},
  showroom:{x:0,z:284,yaw:0},
  basement:{x:0,z:334,yaw:0},
- deeper:{x:0,z:375,yaw:0},
+ deeper:{x:0,z:375,yaw:Math.PI},
  evacuation:{x:0,z:409,yaw:Math.PI}
 });
 const CP7_TEXT={
@@ -983,8 +983,8 @@ box(0,.03,91,5,.05,25,'asphalt');
 /* Paved connector between the fenced yard and the showroom entrance. */
 floor(0,268,15,8,'grass');box(0,.035,268,7,.035,8,'asphalt');
 /* Large public skatepark. */
-floor(0,140,31,31,'grass');box(0,.035,140,25,.035,25,'asphalt');
-for(const x of [-28,28])wall(x,1.15,140,.12,1.15,29,'wood2');
+floor(-5,140,23,31,'grass');box(-5,.035,140,21,.035,25,'asphalt');
+wall(-28,1.15,140,.12,1.15,29,'wood2');wall(18,1.15,140,.12,1.15,14,'wood2');wall(18,1.15,174,.12,1.15,5,'wood2');
 wall(0,1.15,111,28,1.15,.12,'wood2');wall(-8,1.15,169,20,1.15,.12,'wood2');wall(25,1.15,169,3,1.15,.12,'wood2');
 for(const x of [-15,15]){box(x,.7,132,5,.7,5,'metal');box(x,1.3,132,4.5,.12,4.5,'asphalt');}
 for(const x of [-18,-10,10,18]){cyl(x,.85,142,.055,.055,7,'metal',Math.PI/2);box(x,.08,142,.12,.08,.12,'rust');}
@@ -992,13 +992,13 @@ box(-11,.5,151,5,.5,2.2,'wood2',0,true);box(-11,1.0,151,4.5,.12,1.9,'asphalt');
 box(11,.35,151,4,.35,2.5,'metal',0,true);box(11,.72,151,3.5,.1,2.1,'asphalt');
 box(0,.2,145,8,.2,5,'black');box(0,.43,145,7.4,.05,4.5,'asphalt');
 for(const x of [-5,5])cyl(x,.8,137,.05,.05,5,'metal',Math.PI/2);
-for(let i=0;i<5;i++){box(-20+i*10,.55,163,2.4,.55,.55,'wood2',0,true);box(-20+i*10,1.1,163,2.4,.08,.55,'wood');}
+for(let i=0;i<4;i++){box(-20+i*10,.55,163,2.4,.55,.55,'wood2',0,true);box(-20+i*10,1.1,163,2.4,.08,.55,'wood');}
 for(const x of [-24,-8,8,24])lightPole(x,124+(x%2?4:0),4.6);
 box(0,1.2,166,2.5,1.2,.1,'wood2',0,true);box(0,1.25,165.85,2.1,.9,.025,'paper');
 box(0,1.3,165.82,1.7,.08,.015,'amber');
 /* Convenience store and forecourt. */
-floor(30,158,13,12);wall(17,2,151,.14,2,5,'wall2');wall(17,2,166,.14,2,4,'wall2');wall(43,2,158,.14,2,12,'wall2');
-wall(30,2,146,13,2,.14,'wall2');wall(30,2,170,8,2,.14,'wall2');wall(40.5,2,170,2.5,2,.14,'wall2');
+floor(31.5,158,11.5,12);wall(20,2,150,.14,2,4,'wall2');wall(20,2,166,.14,2,4,'wall2');wall(43,2,158,.14,2,12,'wall2');
+wall(31.5,2,146,11.5,2,.14,'wall2');wall(31.5,2,170,6.5,2,.14,'wall2');wall(40.5,2,170,2.5,2,.14,'wall2');
 box(30,4.1,158,13,.12,12,'ink');
 box(30,.75,152,5,.75,.7,'wood2',0,true);box(30,1.5,152,5.1,.07,.75,'wood');
 for(let x=20;x<=40;x+=4)for(let z=150;z<166;z+=4){box(x,1.2,z,.42,1.2,.25,'metal');box(x,2.15,z,.48,.06,.28,'wood2');}
@@ -1071,8 +1071,8 @@ cp7Add('keys',15.3,1.4,-16,'keys');cp7Add('board',17,1.2,-21,'board');
 cp7Add('doorbell',0,1.2,8.9,'doorbell',1.25);cp7Add('girlfriend',1,1.25,8.4,'girlfriend',1.25);
 cp7Add('carHome',4.2,1,15,'carHome',1.8);
 cp7Add('skate1',-11,1,154.5,'skate1');cp7Add('skate2',11,1,154.5,'skate2');cp7Add('skate3',0,1,140,'skate3');cp7Add('parkTalk',3.3,1.2,142,'parkTalk',1.5);
-cp7Add('goStore',20,1,164,'goStore',1.5);cp7Add('buySnacks',23.5,1.25,153,'buySnacks');cp7Add('storeExit',20,1,174,'storeExit',1.5);
-cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',42,1.2,173,'michael',1.5);
+cp7Add('goStore',20,1,164,'goStore',1.5);cp7Add('buySnacks',39,1.25,158,'buySnacks');cp7Add('storeExit',20,1,174,'storeExit',1.5);
+cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',37,1.2,173,'michael',1.5);
 cp7Add('returnStore',20,1.2,166,'returnStore',1.5);cp7Add('clerk',23.8,1.2,153.3,'clerk',1.5);cp7Add('cctv',36,1.45,156,'cctv',1.5);
 cp7Add('driveWarehouse',44,1.1,174,'driveWarehouse',1.8);
 cp7Add('shed',-38,1.1,240,'shed');cp7Add('crowbar',-40,1.0,245,'crowbar');
@@ -1278,8 +1278,8 @@ function cp7DrawWorldActors(){
  if(zone==='house'&&flags.c7_gf_arrived&&!flags.c7_gf_taken&&!talking('girlfriend'))d(0,0,8.4,Math.PI,'girlfriend',visT*2,false);
  if(zone==='park'&&flags.c7_at_park&&!flags.c7_gf_taken&&!talking('girlfriend'))d(3.2,0,142,Math.PI,'girlfriend',visT*2,false);
  if(zone==='store'&&flags.c7_at_store&&!flags.c7_gf_taken&&!talking('girlfriend'))d(25,0,174,Math.PI/2,'girlfriend',visT*2,false);
- if(zone==='store'&&!talking('clerk'))d(33,0,156,Math.PI/2,'clerk',visT*1.3,false);
- if(zone==='store'&&flags.c7_michael_arrived&&!talking('michael'))d(42,0,171,Math.PI/2,'michael',visT*1.8,false);
+ if(zone==='store'&&!talking('clerk'))d(23.8,0,154.5,Math.PI/2,'clerk',visT*1.3,false);
+ if(zone==='store'&&flags.c7_michael_arrived&&!talking('michael'))d(37,0,173,Math.PI/2,'michael',visT*1.8,false);
  if(zone==='yard'&&flags.c7_michael_arrived&&!flags.c7_companions_safe)d(45,0,245,Math.PI/2,'michael',visT*1.8,false);
  if(zone==='basement'&&flags.c7_gf_taken&&!flags.c7_gf_free&&!talking('girlfriend'))d(-8,0,341,Math.PI/2,'girlfriend',visT*1.4,false);
  if(zone==='basement'&&flags.c7_gf_free&&!flags.c7_companions_safe&&!talking('girlfriend'))d(-3,0,350,Math.PI,'girlfriend',visT*1.6,false);
@@ -1339,8 +1339,8 @@ const CP7BaseZoneAt=zoneAt;
 zoneAt=function(){
  if(!cp7Active)return CP7BaseZoneAt();
  if(player.z<-10&&player.x>-18&&player.x<23)return'house';
- if(player.x>17&&player.x<46&&player.z>140&&player.z<182)return'store';
- if(player.z>105&&player.z<170&&player.x>-31&&player.x<17)return'park';
+ if(player.x>20&&player.x<46&&player.z>140&&player.z<182)return'store';
+ if(player.z>105&&player.z<170&&player.x>-31&&player.x<20)return'park';
  if(player.z>180&&player.z<276&&Math.abs(player.x)<75)return'yard';
  if(player.z>=276&&player.z<324&&Math.abs(player.x)<29)return'showroom';
  if(player.z>=320&&player.z<360&&Math.abs(player.x)<30)return'basement';
