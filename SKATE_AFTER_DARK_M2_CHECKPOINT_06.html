@@ -58,7 +58,7 @@ function wall(x,y,z,hw,hh,hd,color='wall'){box(x,y,z,hw,hh,hd,color,0,true);}
 function interact(id,kind,x,y,z,label,radius=1,extra={}){interactions.push({id,kind,x,y,z,label,radius,consumed:false,...extra});}
 function door(id,x,y,z,sx,sy,sz,interactId,rot=0){doors.push({id,x,y,z,sx,sy,sz,rot,open:false});interact(id==='front'?'front':id==='office'?'office':id==='vault'?'vault':id, 'door',x,y,z,interactId,1,{doorId:id});}
 function lightPole(x,z,h=4){cyl(x,h/2,z,.08,h/2,.08,'metal');box(x,h,z,.42,.06,.42,'metal');ball(x,h-.16,z,.13,.13,.13,'amber',.8);lamps.push({x,y:h-.15,z});}
-function makeTree(x,z,h=5,seed=0){if(x<-4.5&&x>-12.5&&z>25&&z<35)return;const r=.12+(seed%4)*.025;cyl(x,h*.24,z,r,h*.24,r,'bark');cone(x,h*.56,z,h*.23,h*.42,h*.23,'leaf',seed*.13);cone(x,h*.83,z,h*.18,h*.37,h*.18,seed%2?'leaf2':'leaf',seed*.09);if(Math.abs(x)<4.5&&z>13&&z<78)return;solids.push({minX:x-.2,maxX:x+.2,minY:0,maxY:h*.7,minZ:z-.2,maxZ:z+.2});}
+function makeTree(x,z,h=5,seed=0){if((x<-4.5&&x>-12.5&&z>25&&z<35)||Math.hypot(x+8,z-58.5)<3.6||Math.hypot(x-8,z-58.5)<3.6||Math.hypot(x+13.5,z-30.5)<3.6)return;const r=.12+(seed%4)*.025;cyl(x,h*.24,z,r,h*.24,r,'bark');cone(x,h*.56,z,h*.23,h*.42,h*.23,'leaf',seed*.13);cone(x,h*.83,z,h*.18,h*.37,h*.18,seed%2?'leaf2':'leaf',seed*.09);if(Math.abs(x)<4.5&&z>13&&z<78)return;solids.push({minX:x-.2,maxX:x+.2,minY:0,maxY:h*.7,minZ:z-.2,maxZ:z+.2});}
 function addBoard(x,y,z,color='red'){box(x,y,z,.15,.035,.68,color,.04);for(const s of [-1,1]){box(x,y-.07,z+s*.39,.18,.035,.07,'metal');for(const t of [-1,1]){cyl(x+t*.16,y-.09,z+s*.39,.055,.07,.055,'black');}}}
 function buildWorld(){
 // HOME: bedroom, bathroom, kitchen and living room in one compact, walkable house.
