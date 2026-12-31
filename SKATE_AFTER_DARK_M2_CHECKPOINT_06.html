@@ -231,7 +231,7 @@ function overlapXZ(x,z,c,r){const nx=clamp(x,c.minX,c.maxX),nz=clamp(z,c.minZ,c.
 function collide(x,z,r=.32,y=player.y){for(const c of solids){if(c.maxY<.25||c.minY>y+(player.crouch?1.05:1.8))continue;if(overlapXZ(x,z,c,r))return true;}for(const d of doors){if(d.open)continue;const c={minX:d.x-d.sx,maxX:d.x+d.sx,minZ:d.z-d.sz,maxZ:d.z+d.sz,minY:0,maxY:d.sy*2};if(overlapXZ(x,z,c,r))return true;}return false;}
 function cameraUpdate(dt){const f=[-Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),-Math.cos(player.yaw)*Math.cos(player.pitch)];cameraDir=norm(f);cameraRight=norm(cross(cameraDir,[0,1,0]));if(perspective==='fp'){const eye=[player.x,player.y+(player.crouch?1.02:1.58),player.z];cameraEye=eye;}else{const indoor=zoneAt()==='house'||zoneAt()==='mill'||zoneAt()==='bunker';const dist=indoor?3.7:4.7;const target=[player.x,player.y+1.25,player.z];const back=[Math.sin(player.yaw)*dist,1.65,Math.cos(player.yaw)*dist];const len=Math.hypot(...back),hit=rayHit(target[0],target[1],target[2],back[0]/len,back[1]/len,back[2]/len,len);const use=hit!==null?Math.max(.6,hit-.3):len;const dest=[target[0]+back[0]/len*use,target[1]+back[1]/len*use,target[2]+back[2]/len*use];const k=1-Math.exp(-9*dt);smoothCam=hit!==null?dest:smoothCam.map((v,i)=>mix(v,dest[i],k));cameraEye=smoothCam;cameraDir=norm([target[0]-cameraEye[0],target[1]-cameraEye[1],target[2]-cameraEye[2]]);cameraRight=norm(cross(cameraDir,[0,1,0]));}}
 function drawObj(o,vp,eye,flashPos,flashDir,flashOn,fogStart,fogEnd){const m=modelMatrix([o.x,o.y,o.z],[o.sx,o.sy,o.sz],o.rot,o.pitch||0,o.roll||0);gl.uniformMatrix4fv(L.model,false,m);gl.uniformMatrix4fv(L.mvp,false,mulM(vp,m));gl.uniform3fv(L.color,o.color);gl.uniform1f(L.glow,o.glow||0);gl.bindVertexArray(o.g.vao);gl.drawArrays(gl.TRIANGLES,0,o.g.count);}
-function drawHumanoid(x,y,z,yaw,id,phase=0,isPlayer=false){const tall=id==='lurker'||id==='curator',shirt=isPlayer?C.fabric:id==='janitor'?C.green:id==='eli'?C.blue:id==='childA'?C.yellow:id==='childB'?C.blue:id==='radioOp'?C.amber:id==='safeHelper'?C.green:C.black,skin=isPlayer?C.skin:id==='lurker'?[.22,.24,.22]:id==='janitor'?[.38,.42,.27]:id==='curator'?[.62,.52,.39]:[.48,.34,.25],eye=isPlayer?C.black:id==='lurker'?C.red:id==='janitor'?C.yellow:C.amber;const sw=Math.sin(phase)*.34,body=tall?.75:.52,leg=tall?.88:.63;
+function drawHumanoid(x,y,z,yaw,id,phase=0,isPlayer=false){const tall=id==='lurker'||id==='curator',shirt=isPlayer?C.fabric:id==='janitor'?C.green:id==='eli'?C.blue:id==='childA'?C.yellow:id==='childB'?C.blue:id==='radioOp'?C.amber:id==='safeHelper'||id==='parkKeeper'?C.green:C.black,skin=isPlayer?C.skin:id==='lurker'?[.22,.24,.22]:id==='janitor'?[.38,.42,.27]:id==='curator'?[.62,.52,.39]:[.48,.34,.25],eye=isPlayer?C.black:id==='lurker'?C.red:id==='janitor'?C.yellow:C.amber;const sw=Math.sin(phase)*.34,body=tall?.75:.52,leg=tall?.88:.63;
 const dyn=(g,px,py,pz,sx,sy,sz,col,rot=0,pitch=0,glow=0)=>drawObj({g,x:px,y:py,z:pz,sx,sy,sz,color:col,rot,pitch,glow},currentVP,cameraEye,flashPosNow,flashDirNow,lightOn?1:0,currentFog[0],currentFog[1]);
 // Body, head, arms and articulated legs are deliberately blocky low-poly pieces.
 dyn(G.box,x,y+body,z,.27,body*.72,.19,shirt,yaw);dyn(G.box,x,y+(tall?1.68:1.28),z,.17,.22,.16,skin,yaw);if(isPlayer)dyn(G.box,x,y+1.85,z-.015,.2,.09,.18,C.black,yaw);else{}
@@ -531,8 +531,10 @@ box(-48,.55,117,1.2,.55,.8,'wood2',0,true);box(-48,1.15,117,1.25,.06,.84,'wood')
 interact('c6ParkNote','doc',-35,1.6,125.72,k('c6ParkNote'),1,{title:k('c6ParkNoteTitle'),body:k('c6ParkNoteBody')});
 interact('c6ParkEnd','ending',-35,1.2,116,k('c6ParkEnd'),1,{ending:'park'});
 interact('c6ParkReturn','teleport',-54,1,100,k('c6Return'),1,{to:{x:-8,z:58.5,yaw:0,checkpoint:'forest'}});
-interact('c6ParkOperator','toast',-48,1.2,117,'Speak to the park caretaker',1,{body:'The caretaker points to the fresh wheel marks. “Someone came through here tonight. They were not running away. They were looking for a way out.”'});
+interact('c6ParkOperator','toast',-48,1.2,115.5,'Speak to the park caretaker',1,{body:'The caretaker points to the fresh wheel marks. “Someone came through here tonight. They were not running away. They were looking for a way out.”'});
 
+/* Invisible collision limits behind the visible skatepark fence. */
+solids.push({minX:-55.4,maxX:-55.0,minY:0,maxY:3,minZ:90,maxZ:130},{minX:-15.0,maxX:-14.6,minY:0,maxY:3,minZ:90,maxZ:130},{minX:-55,maxX:-15,minY:0,maxY:3,minZ:90.0,maxZ:90.4},{minX:-55,maxX:-15,minY:0,maxY:3,minZ:129.6,maxZ:130});
 /* EAST: a broad relay ridge with a maintenance cabin and signal tower. */
 floor(35,110,23,23,'grass');floor(35,110,18,17,'stone');floor(35,101,4,11,'asphalt');
 for(const x of [12,58])wall(x,1.8,110,.18,1.8,23,'wall2');
@@ -569,8 +571,8 @@ box(-27,.65,27,2.2,.65,1.2,'blue',0,true);box(-27,1.45,26.8,1.1,.45,1.05,'glass'
 for(const x of [-28.3,-25.7])for(const z of [26,28])cyl(x,.32,z,.32,.32,.14,'black',Math.PI/2);
 box(-30,.45,31,.65,.45,.55,'wood2',0,true);lightPole(-34,27,3.2);
 interact('safehouseTalk','toast',-44,1.4,34,k('c6SafeTalk'),1,{body:'The coordinator says, “They can rest here. You did the important part by getting them somewhere safe and making sure someone listened.”'});
-interact('safehouseEnding','ending',-27,1.2,27,k('c6SafeEnd'),1,{ending:'safe'});
-interact('safehouseReturn','teleport',-55,1,32,k('c6Return'),1,{to:{x:-8,z:30.6,yaw:Math.PI,checkpoint:'forest'}});
+interact('safehouseEnding','ending',-23.5,1.2,27,k('c6SafeEnd'),1,{ending:'safe'});
+// The return route is provided by c6SafeGateBack below, avoiding overlapping interaction targets.
 
 /* Signposted route arches in the original forest. */
 for(const [x,z,col] of [[-8,58.5,'amber'],[8,58.5,'cyan'],[-13.5,30.5,'green']]){
@@ -619,7 +621,7 @@ drawHumanoid=function(x,y,z,yaw,id,phase=0,isPlayer=false){
  const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
  const pos=(side,forward)=>[x+rx*side+fx*forward,z+rz*side+fz*forward];
  const d=(g,px,py,pz,sx,sy,sz,color,rot=0,pitch=0,glow=0)=>drawObj({g,x:px,y:py,z:pz,sx,sy,sz,color,rot,pitch,glow},currentVP,cameraEye,flashPosNow,flashDirNow,0,currentFog[0],currentFog[1]);
- const hair=id==='janitor'?[.16,.11,.07]:id==='curator'?[.08,.07,.08]:id==='lurker'?[.025,.03,.035]:id==='radioOp'?[.14,.08,.06]:id==='safeHelper'?[.12,.1,.08]:[.17,.1,.055];
+ const hair=id==='janitor'?[.16,.11,.07]:id==='curator'?[.08,.07,.08]:id==='lurker'?[.025,.03,.035]:id==='radioOp'?[.14,.08,.06]:id==='safeHelper'?[.12,.1,.08]:id==='parkKeeper'?[.1,.07,.045]:[.17,.1,.055];
  d(G.sphere,x,headY+.105,z,.18,.075,.16,hair,yaw);
  if(id==='janitor')d(G.box,x,headY+.16,z,.2,.04,.18,C.blue,yaw);
  if(id==='curator')d(G.box,x,headY+.09,z,.18,.08,.17,[.08,.07,.08],yaw);
@@ -643,6 +645,7 @@ const CP6BaseDrawCast=drawCast;
 drawCast=function(){
  CP6BaseDrawCast();
  if(zoneAt()==='beacon')drawHumanoid(28,0,111.5,Math.PI,'radioOp',0,false);
+ if(zoneAt()==='park')drawHumanoid(-48,0,117,0,'parkKeeper',0,false);
  if(zoneAt()==='safehouse'){
   drawHumanoid(-43,0,29,0,'safeHelper',0,false);
   if(flags.rescued){drawHumanoid(-40,0,31,0,'childA',0,false);drawHumanoid(-37.8,0,31,0,'childB',0,false);}
