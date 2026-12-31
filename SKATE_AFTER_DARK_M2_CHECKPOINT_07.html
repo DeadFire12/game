@@ -955,10 +955,10 @@ setLang=function(v){CP7BaseSetLang(v);cp7Refresh();};
 document.body.insertAdjacentHTML('beforeend',"<style id='cp7Styles'>#cp7Dialogue{position:fixed;z-index:60;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(920px,calc(100vw - 28px));display:none;pointer-events:none}#cp7Dialogue.show{display:block}#cp7Dialogue .cp7-glass{pointer-events:auto;background:linear-gradient(180deg,rgba(8,12,20,.78),rgba(8,10,16,.91));border:1px solid rgba(220,210,190,.3);box-shadow:0 12px 42px rgba(0,0,0,.4);border-radius:12px;padding:14px 18px;backdrop-filter:blur(8px)}#cp7Speaker{font:700 11px/1.2 system-ui;letter-spacing:.18em;text-transform:uppercase;color:#d9b579;margin-bottom:8px}#cp7Subtitle{font:600 clamp(16px,2.4vw,21px)/1.5 system-ui;color:#f1eee8;min-height:44px;text-shadow:0 2px 6px #000}#cp7Choices{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}#cp7Dialogue button{border:1px solid rgba(226,211,180,.35);background:rgba(39,46,57,.95);color:#f5f0e5;border-radius:7px;padding:10px 15px;font-weight:700}#cp7Dialogue .cp7-next{background:rgba(129,91,55,.92)}#cp7Dialogue button:focus{outline:2px solid #d9b579;outline-offset:2px}@media(max-width:600px){#cp7Dialogue .cp7-glass{padding:11px 12px}#cp7Choices button{flex:1;min-width:42%}}</style><div id='cp7Dialogue'><div class='cp7-glass'><div id='cp7Speaker'></div><div id='cp7Subtitle'></div><div id='cp7Choices'></div></div></div>");
 /* Expanded home: rooms are separated by solid walls and furnished. */
 floor(0,-18,14,9);floor(0,-30,14,5);floor(17,-19,6,9);floor(-8,-20,6,7);
-wall(-14,1.55,-19,.16,1.55,9);wall(14,1.55,-25,.16,1.55,3);wall(14,1.55,-13,.16,1.55,3);wall(0,1.55,-28,14,1.55,.16);
+wall(-14,1.55,-19,.16,1.55,9);wall(14,1.55,-25,.16,1.55,3);wall(14,1.55,-13,.16,1.55,3);box(14,1.35,-22,.12,1.35,.12,'wood2',0,true);box(14,1.35,-16,.12,1.35,.12,'wood2',0,true);box(14,2.8,-19,.12,.12,3,'wood2');wall(0,1.55,-28,14,1.55,.16);
 wall(-7,1.5,-22.3,.12,1.5,2.7);wall(-7,1.5,-13.3,.12,1.5,1.7);wall(-1,1.5,-22.3,.12,1.5,2.7);wall(-1,1.5,-13.3,.12,1.5,1.7);
 wall(7.5,1.5,-29,.12,1.5,4.7);wall(12.5,1.5,-29,.12,1.5,4.7);wall(10,1.5,-34,2.5,1.5,.12);
-wall(14.5,1.5,-25,.12,1.5,3);wall(14.5,1.5,-13,.12,1.5,3);
+
 box(14.25,2.95,-19,.42,.1,3.8,'wood2');wall(20,1.5,-19,.12,1.5,8);wall(17.25,1.5,-27,2.75,1.5,.12);wall(17.25,1.5,-11,2.75,1.5,.12);
 box(5.1,.65,-17.2,2.7,.65,.55,'wood',0,true);box(5.1,1.32,-17.2,2.8,.07,.6,'cream');
 box(4.2,1.42,-17.3,.32,.12,.3,'metal');box(5.1,1.46,-17.3,.5,.13,.42,'black');
@@ -1073,9 +1073,9 @@ cp7Add('keys',15.3,1.4,-16,'keys');cp7Add('board',17,1.2,-21,'board');
 cp7Add('doorbell',0,1.2,8.9,'doorbell',1.25);cp7Add('girlfriend',1,1.25,8.4,'girlfriend',1.25);
 cp7Add('carHome',4.2,1,15,'carHome',1.8);
 cp7Add('skate1',-11,1,154.5,'skate1');cp7Add('skate2',11,1,154.5,'skate2');cp7Add('skate3',0,1,140,'skate3');cp7Add('parkTalk',3.3,1.2,142,'parkTalk',1.5);
-cp7Add('goStore',20,1,164,'goStore',1.5);cp7Add('buySnacks',39,1.25,158,'buySnacks');cp7Add('storeExit',20,1,174,'storeExit',1.5);
+cp7Add('goStore',22,1,164,'goStore',1.5);cp7Add('buySnacks',39,1.25,158,'buySnacks');cp7Add('storeExit',20,1,174,'storeExit',1.5);
 cp7Add('callMichael',37,1.2,173,'callMichael',1.5);cp7Add('michael',37,1.2,173,'michael',1.5);
-cp7Add('returnStore',20,1.2,166,'returnStore',1.5);cp7Add('clerk',23.8,1.2,153.3,'clerk',1.5);cp7Add('cctv',36,1.45,156,'cctv',1.5);
+cp7Add('returnStore',22,1.2,166,'returnStore',1.5);cp7Add('clerk',23.8,1.2,153.3,'clerk',1.5);cp7Add('cctv',36,1.45,156,'cctv',1.5);
 cp7Add('driveWarehouse',44,1.1,174,'driveWarehouse',1.8);
 cp7Add('shed',-38,1.1,240,'shed');cp7Add('crowbar',-40,1.0,245,'crowbar');
 cp7Add('car',16.5,1.1,243.8,'car',1.5);cp7Add('pryCar',23,1.1,246,'pryCar',1.5);cp7Add('carKey',23.2,1.0,245,'carKey');
